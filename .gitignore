@@ -1,0 +1,6 @@
+sim
+*.vcd
+*.vvp
+*.out
+*.log
+*Zone.Identifier
