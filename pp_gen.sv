@@ -4,8 +4,10 @@ input logic neg,
 input logic two,
 input logic zero,
 
-output logic  signed [N:0] pp // partial product size is N+1 because of 2*M which will shift M left by 1 bit
+output logic  signed [N+1:0] pp // partial product size is N+1 because of 2*M which will shift M left by 1 bit
  );
+
+logic signed [N+1:0] M_ext;
 
 always @(*) begin
     pp=0;
@@ -19,14 +21,16 @@ always @(*) begin
     //  pp=-M;
     //  else
     //  PP=M;
+// M_ext={{2{M[N-1]}},M};
+   M_ext=$signed({{2{M[N-1]}},M});
+        if (zero)
+      pp = '0;
+  else begin
+      pp = two ? (M_ext <<< 1) : M_ext;
 
-   if(!zero)
-      pp=(two)?(M<<1):M;
-
-      if(neg)
-      pp=-pp;
-  
+      if (neg)
+          pp = -pp;
+  end
 end
-
 
 endmodule
